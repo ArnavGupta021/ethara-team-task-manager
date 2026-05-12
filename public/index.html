@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Task Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="authScreen" class="auth-layout">
+      <section class="brand-panel">
+        <p class="eyebrow">Ethara.AI Assignment</p>
+        <h1>Team Task Manager</h1>
+        <p class="lead">Create projects, assign team tasks, and track overdue work with role-based access.</p>
+        <div class="feature-grid">
+          <span>JWT Auth</span>
+          <span>Admin / Member</span>
+          <span>SQLite</span>
+          <span>Railway Ready</span>
+        </div>
+      </section>
+
+      <section class="auth-card">
+        <div class="tabs">
+          <button class="tab active" data-auth-tab="login">Login</button>
+          <button class="tab" data-auth-tab="signup">Signup</button>
+        </div>
+
+        <form id="loginForm" class="form">
+          <label>Email<input type="email" name="email" required placeholder="admin@example.com" /></label>
+          <label>Password<input type="password" name="password" required placeholder="Password" /></label>
+          <button type="submit">Login</button>
+        </form>
+
+        <form id="signupForm" class="form hidden">
+          <label>Name<input type="text" name="name" required minlength="2" placeholder="Your name" /></label>
+          <label>Email<input type="email" name="email" required placeholder="you@example.com" /></label>
+          <label>Password<input type="password" name="password" required minlength="6" placeholder="At least 6 characters" /></label>
+          <label>Role
+            <select name="role">
+              <option value="member">Member</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <button type="submit">Create account</button>
+        </form>
+        <p id="authMessage" class="message"></p>
+      </section>
+    </main>
+
+    <main id="appScreen" class="app-layout hidden">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">Workspace</p>
+          <h2>Task Manager</h2>
+        </div>
+        <nav>
+          <button class="nav active" data-view="dashboard">Dashboard</button>
+          <button class="nav" data-view="projects">Projects</button>
+          <button class="nav" data-view="tasks">Tasks</button>
+          <button class="nav" data-view="team">Team</button>
+        </nav>
+        <div class="user-chip">
+          <strong id="currentUserName"></strong>
+          <span id="currentUserRole"></span>
+        </div>
+        <button id="logoutBtn" class="secondary">Logout</button>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="viewEyebrow">Dashboard</p>
+            <h1 id="viewTitle">Overview</h1>
+          </div>
+          <button id="refreshBtn" class="secondary">Refresh</button>
+        </header>
+
+        <section id="dashboardView" class="view">
+          <div class="stats">
+            <article><span>Total</span><strong id="statTotal">0</strong></article>
+            <article><span>Todo</span><strong id="statTodo">0</strong></article>
+            <article><span>In Progress</span><strong id="statProgress">0</strong></article>
+            <article><span>Done</span><strong id="statDone">0</strong></article>
+            <article class="danger"><span>Overdue</span><strong id="statOverdue">0</strong></article>
+          </div>
+          <h3>Upcoming work</h3>
+          <div id="upcomingList" class="list"></div>
+        </section>
+
+        <section id="projectsView" class="view hidden">
+          <form id="projectForm" class="panel admin-only">
+            <h3>Create project</h3>
+            <div class="grid-2">
+              <label>Name<input name="name" required minlength="3" placeholder="Website Launch" /></label>
+              <label>Members<select name="memberIds" multiple id="projectMembers"></select></label>
+            </div>
+            <label>Description<textarea name="description" rows="3" placeholder="Project goals and notes"></textarea></label>
+            <button type="submit">Create project</button>
+          </form>
+          <div id="projectsList" class="list"></div>
+        </section>
+
+        <section id="tasksView" class="view hidden">
+          <form id="taskForm" class="panel admin-only">
+            <h3>Create task</h3>
+            <div class="grid-2">
+              <label>Title<input name="title" required minlength="3" placeholder="Prepare dashboard UI" /></label>
+              <label>Project<select name="projectId" id="taskProject" required></select></label>
+              <label>Assign to<select name="assignedTo" id="taskAssignee" required></select></label>
+              <label>Due date<input type="date" name="dueDate" /></label>
+              <label>Status
+                <select name="status">
+                  <option value="todo">Todo</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+              <label>Priority
+                <select name="priority">
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+            </div>
+            <label>Description<textarea name="description" rows="3" placeholder="Task details"></textarea></label>
+            <button type="submit">Create task</button>
+          </form>
+          <div id="tasksList" class="list"></div>
+        </section>
+
+        <section id="teamView" class="view hidden">
+          <div id="teamList" class="list"></div>
+        </section>
+
+        <p id="appMessage" class="message"></p>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
